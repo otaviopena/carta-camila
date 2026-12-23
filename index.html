@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Uma carta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+
+    <!-- 1. Abertura -->
+    <section id="tela-abertura" class="tela" hidden>
+      <p class="rotulo">para você</p>
+      <h1 class="datilografado" data-texto="Algumas palavras esperam a hora certa."></h1>
+      <button class="botao aparece" data-ir="tela-pergunta">continuar &rarr;</button>
+    </section>
+
+    <!-- 2. Autenticação -->
+    <section id="tela-pergunta" class="tela" hidden>
+      <p class="rotulo">antes, uma pergunta</p>
+      <form id="form-pergunta" autocomplete="off">
+        <label for="resposta" id="pergunta-texto" class="pergunta"></label>
+        <input id="resposta" name="resposta" type="text" spellcheck="false" autocapitalize="off" required>
+        <p id="pergunta-erro" class="erro" aria-live="polite"></p>
+        <button class="botao" type="submit">confirmar &rarr;</button>
+      </form>
+    </section>
+
+    <!-- 3. Contagem regressiva -->
+    <section id="tela-contagem" class="tela" hidden>
+      <p class="rotulo">a carta será aberta em</p>
+      <p class="data">25 de dezembro de 2026<br><span>00:00 &middot; horário do Panamá</span></p>
+      <div class="contagem" aria-live="off">
+        <div><span id="c-dias">00</span><small>dias</small></div>
+        <div><span id="c-horas">00</span><small>horas</small></div>
+        <div><span id="c-min">00</span><small>minutos</small></div>
+        <div><span id="c-seg">00</span><small>segundos</small></div>
+      </div>
+      <p id="hora-local" class="nota"></p>
+    </section>
+
+    <!-- 4. A carta -->
+    <section id="tela-carta" class="tela" hidden>
+      <article id="carta" class="carta"></article>
+    </section>
+
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
